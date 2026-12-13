@@ -56,9 +56,17 @@ window.SITE_CONFIG = {
     viberName: "Apple Diaz",
     viberDisplay: "0947 458 4646",
     viberNumberIntl: "+639474584646",
+    // Used on the Home and Public Webinar pages (AI Ready PH)
+    email: "apple@aireadyph.co",
+    messengerUrl: "https://m.me/100063577276832",
+    messengerLabel: "Message Apple Diaz on Facebook"
+  },
+
+  /* Used instead on the For Organizations and Thank-you pages (InteGreat) */
+  contactCorporate: {
     email: "admin@integreatconsultancy.com",
-    // Facebook page username link for Messenger, e.g. "https://m.me/integreatconsultancy"
-    messengerUrl: "https://m.me/integreatbusinessmanagementconsultancy"
+    messengerUrl: "https://m.me/integreatbusinessmanagementconsultancy",
+    messengerLabel: "Message InteGreat on Facebook"
   },
 
   social: {

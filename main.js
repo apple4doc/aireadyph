@@ -2,6 +2,11 @@
 (function () {
   "use strict";
   var C = window.SITE_CONFIG || {};
+  // Corporate pages use InteGreat's contact details
+  if (C.contactCorporate && /corporate|thank-you/.test(location.pathname)) {
+    C.contact = C.contact || {};
+    for (var ck in C.contactCorporate) C.contact[ck] = C.contactCorporate[ck];
+  }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -28,6 +33,7 @@
     target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
     shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
     book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
     award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
     arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -164,7 +170,7 @@
         '<div class="head"><b>Questions? Let\'s chat.</b><span>We usually reply within the day.</span></div>' +
         '<div class="body">' +
           '<a class="chat-link" data-viber href="' + viberHref + '"><span class="ci" style="background:var(--viber)">' + icon("phone") + '</span><span>Viber · ' + (ct.viberName || "") + '<small>' + (ct.viberDisplay || "") + '</small></span></a>' +
-          (msgr ? '<a class="chat-link" href="' + msgr + '" target="_blank" rel="noopener"><span class="ci" style="background:var(--messenger)">' + icon("messenger") + '</span><span>Messenger<small>Message InteGreat on Facebook</small></span></a>' : "") +
+          (msgr ? '<a class="chat-link" href="' + msgr + '" target="_blank" rel="noopener"><span class="ci" style="background:var(--messenger)">' + icon("messenger") + '</span><span>Messenger<small>' + (ct.messengerLabel || 'Message us on Facebook') + '</small></span></a>' : "") +
           (ct.email ? '<a class="chat-link" href="mailto:' + ct.email + '"><span class="ci" style="background:var(--ink)">' + icon("mail") + '</span><span>Email<small>' + ct.email + '</small></span></a>' : "") +
         "</div></div>" +
       '<button class="chat-toggle" aria-expanded="false" aria-controls="chat-panel">' + icon("chat") + '<span class="lbl">Chat with us</span></button>';
